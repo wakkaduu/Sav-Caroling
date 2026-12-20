@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Namamasko po! 🎄</title>
+  <meta name="description" content="Namamasko po! Tap to hear caroling and send a little Pamasko this Christmas.">
+  <meta name="theme-color" content="#FDF8EE">
+
+  <!-- Open Graph metadata for Messenger, Viber & Instagram previews -->
+  <meta property="og:title" content="Namamasko po! 🎄">
+  <meta property="og:description" content="Maligayang Pasko po! Tap to hear caroling and spread the Christmas cheer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/sav-smile.webp">
+
+  <!-- Parol Star SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FDF8EE' stroke='%23D99B26' stroke-width='3'/%3E%3Cpolygon points='32,8 38.5,23.5 55,25 42.5,36 46.2,52.5 32,43.8 17.8,52.5 21.5,36 9,25 25.5,23.5' fill='%23B92B27' stroke='%23D99B26' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23FDF8EE'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Fredoka (playful headings/buttons) & Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="CAROLING">
+  <!-- Subtle ambient drifting capiz star sparkles -->
+  <div class="capiz-ambient" aria-hidden="true">
+    <span class="capiz-star capiz-star--1">✦</span>
+    <span class="capiz-star capiz-star--2">✧</span>
+    <span class="capiz-star capiz-star--3">✦</span>
+    <span class="capiz-star capiz-star--4">✧</span>
+    <span class="capiz-star capiz-star--5">✦</span>
+    <span class="capiz-star capiz-star--6">✧</span>
+  </div>
+
+  <!-- Subtle warm-dim vignette overlay for PATAWAD state -->
+  <div class="patawad-vignette" aria-hidden="true"></div>
+
+  <!-- Lightweight confetti canvas for PAMASKO celebration -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="viewport-shell">
+    <section class="stage-card" aria-label="Namamasko po interactive Christmas card">
+      <!-- Decorative corner Parol / Capiz accents -->
+      <svg class="corner-parol corner-parol--tl" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4,4 L60,4 M4,4 L4,60" stroke="#D99B26" stroke-width="1.5" opacity="0.35"/>
+          <polygon points="22,8 25.5,17 35,18 27.8,24 29.8,33.5 22,28.5 14.2,33.5 16.2,24 9,18 18.5,17" fill="#D99B26" fill-opacity="0.22" stroke="#D99B26" stroke-width="1.4"/>
+          <circle cx="22" cy="21" r="3" fill="#B92B27" fill-opacity="0.45"/>
+        </g>
+      </svg>
+      <svg class="corner-parol corner-parol--br" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60,60 L4,60 M60,60 L60,4" stroke="#D99B26" stroke-width="1.5" opacity="0.35"/>
+          <polygon points="42,30 45.5,39 55,40 47.8,46 49.8,55.5 42,50.5 34.2,55.5 36.2,46 29,40 38.5,39" fill="#1D5B3F" fill-opacity="0.18" stroke="#D99B26" stroke-width="1.4"/>
+          <circle cx="42" cy="43" r="3" fill="#D99B26" fill-opacity="0.5"/>
+        </g>
+      </svg>
+
+      <!-- Top bar: festive ribbon label + Mute/Unmute button -->
+      <header class="stage-header">
+        <div class="pasko-badge">
+          <span class="pasko-badge-star" aria-hidden="true">★</span>
+          <span>Maligayang Pasko</span>
+        </div>
+
+        <button
+          type="button"
+          id="mute-btn"
+          class="mute-btn"
+          aria-label="Mute audio"
+          aria-pressed="false"
+          title="Mute / Unmute"
+        >
+          <!-- Sound ON icon -->
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <!-- Sound OFF icon -->
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Speech Bubble -->
+      <div class="speech-wrap">
+        <p id="speech-bubble" class="speech-bubble" role="status" aria-live="polite">
+          Namamasko po! 🎄✨
+        </p>
+      </div>
+
+      <!-- Center-Stage Animated Chibi Character ("Little Body of Me") -->
+      <div class="character-stage">
+        <!-- Autoplay-unlock helper pill (shown only if browser blocks autoplay) -->
+        <button type="button" id="unlock-audio-btn" class="unlock-pill" hidden>
+          🎵 Tap to hear caroling
+        </button>
+
+        <div id="character-rig" class="character-rig" aria-label="Animated caroling character">
+          <!-- Floating musical notes (visible while caroling) -->
+          <div class="music-notes" aria-hidden="true">
+            <span class="note note--1">♪</span>
+            <span class="note note--2">♫</span>
+            <span class="note note--3">♪</span>
+          </div>
+
+          <!-- Golden celebration sparkles (visible in PAMASKO state) -->
+          <div class="celebration-sparkles" aria-hidden="true">
+            <span class="sparkle sparkle--1">✦</span>
+            <span class="sparkle sparkle--2">★</span>
+            <span class="sparkle sparkle--3">✦</span>
+            <span class="sparkle sparkle--4">★</span>
+          </div>
+
+          <!-- Tiny cartoon raincloud & teardrop (visible in PATAWAD state) -->
+          <div class="sad-cloud" aria-hidden="true">
+            <svg viewBox="0 0 64 56" width="52" height="46">
+              <path d="M18,32 C11,32 7,27 8,21 C9,15.5 14,13 18.5,14 C21,8 28,6 34,9 C39,6.5 47,9 48.5,15.5 C53.5,16 57,20 56,25 C55,29.5 51,32 46,32 Z" fill="#8C99A8" stroke="#687686" stroke-width="2" stroke-linejoin="round"/>
+              <path class="raindrop raindrop--1" d="M22,38 C22,38 19,43 19,45.5 C19,47.4 20.3,49 22,49 C23.7,49 25,47.4 25,45.5 C25,43 22,38 22,38 Z" fill="#7AB8E8"/>
+              <path class="raindrop raindrop--2" d="M35,36 C35,36 32,41 32,43.5 C32,45.4 33.3,47 35,47 C36.7,47 38,45.4 38,43.5 C38,41 35,36 35,36 Z" fill="#7AB8E8"/>
+              <path class="raindrop raindrop--3" d="M46,39 C46,39 43.5,43.5 43.5,45.5 C43.5,47.1 44.6,48.5 46,48.5 C47.4,48.5 48.5,47.1 48.5,45.5 C48.5,43.5 46,39 46,39 Z" fill="#7AB8E8"/>
+            </svg>
+          </div>
+
+          <!-- Head Assembly: Tilted Santa Hat + Die-Cut Sticker Face Stack -->
+          <div class="character-head">
+            <!-- Small tilted Santa hat perched on top -->
+            <svg class="santa-hat" viewBox="0 0 110 72" aria-hidden="true">
+              <!-- Hat red body -->
+              <path d="M18,52 C22,22 52,8 78,18 C90,22 96,32 98,40 C86,36 74,34 62,38 C50,42 36,48 18,52 Z" fill="#B92B27" stroke="#8C1E1B" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Subtle gold accent stripe -->
+              <path d="M24,47 C42,40 62,34 80,33" fill="none" stroke="#D99B26" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+              <!-- Fluffy cream brim -->
+              <rect x="10" y="46" width="66" height="17" rx="8.5" transform="rotate(-12 43 54)" fill="#FFFDF8" stroke="#E8DEC9" stroke-width="2"/>
+              <!-- Pom-pom -->
+              <circle cx="97" cy="41" r="9.5" fill="#FFFDF8" stroke="#E8DEC9" stroke-width="2"/>
+            </svg>
+
+            <!-- Die-cut oval sticker photo frame with all 5 preloaded faces stacked for zero-flicker swap -->
+            <div class="face-sticker">
+              <img src="assets/images/sav-smile.webp" alt="Smiling face" data-face="smile" class="face-img is-active" width="96" height="131" decoding="async">
+              <img src="assets/images/sav-grin.webp" alt="Grinning face" data-face="grin" class="face-img" width="96" height="131" decoding="async">
+              <img src="assets/images/sav-wow.webp" alt="Excited face" data-face="wow" class="face-img" width="96" height="131" decoding="async">
+              <img src="assets/images/sav-sad.webp" alt="Sad face" data-face="sad" class="face-img" width="96" height="131" decoding="async">
+              <img src="assets/images/sav-cry.webp" alt="Crying face" data-face="cry" class="face-img" width="96" height="131" decoding="async">
+            </div>
+          </div>
+
+          <!-- Illustrated Chibi Filipino Christmas Sweater Body + Tansan Tambourine -->
+          <svg class="character-body-svg" viewBox="0 0 220 148" role="img" aria-label="Chibi body wearing a red and cream Filipino Christmas sweater with mittens and a tansan tambourine">
+            <!-- Ground shadow -->
+            <ellipse class="body-shadow" cx="110" cy="138" rx="54" ry="8" fill="#2B1D16" fill-opacity="0.12"/>
+
+            <!-- Cute little boots -->
+            <g class="boots">
+              <rect x="76" y="108" width="24" height="24" rx="10" fill="#4A2E22" stroke="#2B1D16" stroke-width="2.5"/>
+              <rect x="120" y="108" width="24" height="24" rx="10" fill="#4A2E22" stroke="#2B1D16" stroke-width="2.5"/>
+              <!-- Boot cream cuffs -->
+              <rect x="74" y="106" width="28" height="8" rx="4" fill="#FFF8EB" stroke="#2B1D16" stroke-width="2"/>
+              <rect x="118" y="106" width="28" height="8" rx="4" fill="#FFF8EB" stroke="#2B1D16" stroke-width="2"/>
+            </g>
+
+            <!-- Cozy Red & Cream Filipino Christmas Sweater Torso -->
+            <g class="torso">
+              <!-- Neck shadow / collar base -->
+              <ellipse cx="110" cy="18" rx="22" ry="9" fill="#E6B89C"/>
+              <!-- Main sweater body -->
+              <path d="M66,34 C66,20 84,14 110,14 C136,14 154,20 154,34 L160,104 C160,112 152,116 142,116 L78,116 C68,116 60,112 60,104 Z" fill="#B92B27" stroke="#2B1D16" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Cream knit collar -->
+              <path d="M84,17 Q110,29 136,17" fill="none" stroke="#FFF8EB" stroke-width="9" stroke-linecap="round"/>
+              <path d="M84,17 Q110,29 136,17" fill="none" stroke="#2B1D16" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Cream festive sweater band with gold Parol star motif -->
+              <rect x="63" y="48" width="94" height="28" fill="#FFF8EB"/>
+              <line x1="63" y1="48" x2="157" y2="48" stroke="#1D5B3F" stroke-width="3.5"/>
+              <line x1="63" y1="76" x2="157" y2="76" stroke="#1D5B3F" stroke-width="3.5"/>
+
+              <!-- Center mini Parol star on sweater -->
+              <polygon points="110,51 113,59 121.5,59.5 115,64.5 117,73 110,68 103,73 105,64.5 98.5,59.5 107,59" fill="#D99B26" stroke="#B92B27" stroke-width="1.2" stroke-linejoin="round"/>
+              <!-- Flanking mini pine diamonds -->
+              <polygon points="82,56 87,62 82,68 77,62" fill="#1D5B3F"/>
+              <polygon points="138,56 143,62 138,68 133,62" fill="#1D5B3F"/>
+
+              <!-- Cream ribbed sweater hem -->
+              <path d="M62,102 L158,102 L158,110 C158,114 152,116 142,116 L78,116 C68,116 62,114 62,110 Z" fill="#FFF8EB" stroke="#2B1D16" stroke-width="2.4"/>
+            </g>
+
+            <!-- Left Arm + Mitten -->
+            <g class="arm-left">
+              <path d="M68,32 C46,38 34,58 38,76 C41,85 52,86 58,78 C64,70 67,56 72,48" fill="#B92B27" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Cream cuff -->
+              <ellipse cx="47" cy="76" rx="11" ry="5" transform="rotate(24 47 76)" fill="#FFF8EB" stroke="#2B1D16" stroke-width="2"/>
+              <!-- Cute Pine Green Mitten -->
+              <circle cx="43" cy="85" r="11" fill="#1D5B3F" stroke="#2B1D16" stroke-width="2.4"/>
+              <circle cx="52" cy="83" r="5" fill="#1D5B3F" stroke="#2B1D16" stroke-width="2.2"/>
+            </g>
+
+            <!-- Right Arm + Mitten holding Filipino Tansan Tambourine -->
+            <g class="arm-right">
+              <path d="M152,32 C174,36 186,52 182,70 C180,79 169,80 163,72 C157,64 154,54 149,46" fill="#B92B27" stroke="#2B1D16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Cream cuff -->
+              <ellipse cx="174" cy="71" rx="11" ry="5" transform="rotate(-22 174 71)" fill="#FFF8EB" stroke="#2B1D16" stroke-width="2"/>
+              <!-- Cute Pine Green Mitten -->
+              <circle cx="179" cy="79" r="11" fill="#1D5B3F" stroke="#2B1D16" stroke-width="2.4"/>
+              <circle cx="170" cy="77" r="5" fill="#1D5B3F" stroke="#2B1D16" stroke-width="2.2"/>
+
+              <!-- Tiny Caroling Tansan (Bottle-Cap) Tambourine Prop -->
+              <g class="tansan-prop" transform="translate(184, 58)">
+                <!-- Bent wire ring -->
+                <circle cx="10" cy="8" r="15" fill="none" stroke="#6B5347" stroke-width="2.6"/>
+                <!-- Flattened metallic tansan bottle caps -->
+                <circle cx="10" cy="-7" r="5" fill="#D99B26" stroke="#2B1D16" stroke-width="1.6"/>
+                <circle cx="23" cy="1" r="5" fill="#E8E4DC" stroke="#2B1D16" stroke-width="1.6"/>
+                <circle cx="22" cy="16" r="5" fill="#D99B26" stroke="#2B1D16" stroke-width="1.6"/>
+                <circle cx="8" cy="23" r="5" fill="#E8E4DC" stroke="#2B1D16" stroke-width="1.6"/>
+                <circle cx="-3" cy="14" r="5" fill="#D99B26" stroke="#2B1D16" stroke-width="1.6"/>
+                <circle cx="-2" cy="0" r="5" fill="#E8E4DC" stroke="#2B1D16" stroke-width="1.6"/>
+                <!-- Little jingle motion arcs -->
+                <path class="jingle-arc" d="M29,-8 Q34,-2 31,4" fill="none" stroke="#D99B26" stroke-width="2" stroke-linecap="round"/>
+                <path class="jingle-arc" d="M16,-16 Q22,-17 25,-12" fill="none" stroke="#D99B26" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- STATE 1: CAROLING Controls -->
+      <div id="panel-caroling" class="action-panel">
+        <button type="button" id="btn-pamasko" class="btn btn--primary">
+          Sige na nga, eto Pamasko! 🎁
+        </button>
+        <button type="button" id="btn-patawad" class="btn btn--secondary">
+          Patawad po 🙏
+        </button>
+      </div>
+
+      <!-- STATE 2: PAMASKO (MariBank QR Card) -->
+      <div id="panel-pamasko" class="action-panel panel-pamasko" hidden>
+        <div class="qr-card">
+          <div class="qr-card-header">
+            <span class="qr-badge">MariBank • QR Ph</span>
+          </div>
+
+          <div class="qr-frame">
+            <img
+              id="qr-image"
+              src="assets/images/maribank-qr.jpg"
+              alt="MariBank QR Ph code for Pamasko"
+              class="qr-img"
+              width="720"
+              height="964"
+            >
+            <!-- Clean visual fallback if QR image is missing -->
+            <div id="qr-fallback" class="qr-fallback" hidden>
+              <svg viewBox="0 0 80 80" width="56" height="56" fill="none" stroke="#6B5347" stroke-width="2.5" aria-hidden="true">
+                <rect x="10" y="10" width="22" height="22" rx="3"/>
+                <rect x="16" y="16" width="10" height="10" fill="#6B5347"/>
+                <rect x="48" y="10" width="22" height="22" rx="3"/>
+                <rect x="54" y="16" width="10" height="10" fill="#6B5347"/>
+                <rect x="10" y="48" width="22" height="22" rx="3"/>
+                <rect x="16" y="54" width="10" height="10" fill="#6B5347"/>
+                <path d="M48 48h8v8h-8zM62 48h8v8h-8zM48 62h8v8h-8zM62 62h8v8h-8z" fill="#6B5347" stroke="none"/>
+              </svg>
+              <p class="qr-fallback-title">Drop your MariBank QR here</p>
+              <p class="qr-fallback-sub">Save as <code>assets/images/maribank-qr.png</code></p>
+            </div>
+          </div>
+
+          <div class="qr-actions">
+            <a
+              id="btn-save-qr"
+              href="assets/images/maribank-qr.jpg"
+              download="maribank-qr.jpg"
+              class="btn btn--primary btn--compact"
+            >
+              Save QR Code
+            </a>
+            <button
+              type="button"
+              id="btn-copy-account"
+              class="btn btn--outline btn--compact"
+              hidden
+            >
+              Copy Account No.
+            </button>
+          </div>
+          <p id="qr-caption" class="qr-caption" aria-live="polite"></p>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <button type="button" id="btn-back-from-pamasko" class="btn btn--ghost">
+          ← Back
+        </button>
+      </div>
+
+      <!-- STATE 3: PATAWAD (Playful Tampo Card) -->
+      <div id="panel-patawad" class="action-panel panel-patawad" hidden>
+        <div class="tampo-card">
+          <p class="tampo-note">
+            Baka magbago pa isip niyo? Kahit barya lang po, masaya na ako! 🎄
+          </p>
+          <button type="button" id="btn-change-mind" class="btn btn--primary">
+            Charot! Eto na Pamasko mo 😂🎁
+          </button>
+        </div>
+
+        <button type="button" id="btn-back-from-patawad" class="btn btn--ghost">
+          ← Back
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
