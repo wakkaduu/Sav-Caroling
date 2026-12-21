@@ -297,11 +297,102 @@
           </div>
           <p id="qr-caption" class="qr-caption" aria-live="polite"></p>
           <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden></p>
+
+          <button type="button" id="btn-open-receipt" class="btn btn--gold btn--compact">
+            Nagsend na ako! Get Receipt 🧾
+          </button>
         </div>
 
         <button type="button" id="btn-back-from-pamasko" class="btn btn--ghost">
           ← Back
         </button>
+      </div>
+
+      <!-- STATE 4: RECEIPT (Official Thank-You Pamasko Receipt) -->
+      <div id="panel-receipt" class="action-panel panel-receipt" hidden>
+        <div class="receipt-name-row">
+          <label for="receipt-name-input" class="sr-only">Your name on the receipt (optional)</label>
+          <input
+            type="text"
+            id="receipt-name-input"
+            class="receipt-name-input"
+            maxlength="32"
+            placeholder="Your name (optional, for the receipt ✨)"
+            autocomplete="off"
+          >
+        </div>
+
+        <article class="receipt-paper" aria-label="Official Pamasko Thank You Receipt">
+          <div class="receipt-top-edge" aria-hidden="true"></div>
+
+          <header class="receipt-header">
+            <p class="receipt-brand">★ SAV CAROLING CO. ★</p>
+            <p class="receipt-sub">OFFICIAL PAMASKO RECEIPT</p>
+            <p class="receipt-meta">
+              <span id="receipt-or">OR #PASKO-2026-0001</span>
+              <span>•</span>
+              <span id="receipt-date">Dec 21, 2026</span>
+            </p>
+          </header>
+
+          <hr class="receipt-divider">
+
+          <dl class="receipt-rows">
+            <div class="receipt-row">
+              <dt>FROM:</dt>
+              <dd id="receipt-from">Generous Sender 💛</dd>
+            </div>
+            <div class="receipt-row">
+              <dt>TO:</dt>
+              <dd>Sav (Certified Mabait)</dd>
+            </div>
+          </dl>
+
+          <hr class="receipt-divider">
+
+          <div class="receipt-items">
+            <div class="receipt-item">
+              <span>1x Pamasko / Aginaldo</span>
+              <span>PRICELESS</span>
+            </div>
+            <div class="receipt-item">
+              <span>1x Unli Blessings &amp; Karma</span>
+              <span>FREE</span>
+            </div>
+          </div>
+
+          <hr class="receipt-divider">
+
+          <div class="receipt-total">
+            <span>STATUS</span>
+            <span>100% APPRECIATED 🎄</span>
+          </div>
+
+          <div class="receipt-stamp" aria-hidden="true">PAID • THANK YOU!</div>
+
+          <p class="receipt-footer-note">
+            "Thank you, thank you, ang babait ninyo!"<br>
+            Valid for 1x big smile &amp; prayers all year round.
+          </p>
+
+          <div class="receipt-barcode" aria-hidden="true"></div>
+          <div class="receipt-bottom-edge" aria-hidden="true"></div>
+        </article>
+
+        <div class="receipt-actions">
+          <button type="button" id="btn-save-receipt" class="btn btn--primary btn--compact">
+            Save Receipt Image 📸
+          </button>
+        </div>
+
+        <div class="receipt-nav">
+          <button type="button" id="btn-back-to-qr" class="btn btn--ghost btn--nav">
+            ← Back to QR
+          </button>
+          <button type="button" id="btn-back-from-receipt" class="btn btn--ghost btn--nav">
+            ← Home
+          </button>
+        </div>
       </div>
 
       <!-- STATE 3: PATAWAD (Playful Tampo Card) -->

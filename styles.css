@@ -138,7 +138,8 @@ body[data-state="PATAWAD"] .patawad-vignette {
   transition: box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-body[data-state="PAMASKO"] .stage-card {
+body[data-state="PAMASKO"] .stage-card,
+body[data-state="RECEIPT"] .stage-card {
   border-color: rgba(217, 155, 38, 0.55);
   box-shadow: 0 20px 48px rgba(217, 155, 38, 0.16), 0 4px 16px rgba(43, 29, 22, 0.08);
 }
@@ -257,7 +258,8 @@ body[data-state="PAMASKO"] .stage-card {
   margin-bottom: 18px;
 }
 
-body[data-state="PAMASKO"] .speech-wrap {
+body[data-state="PAMASKO"] .speech-wrap,
+body[data-state="RECEIPT"] .speech-wrap {
   margin-bottom: 10px;
 }
 
@@ -293,7 +295,8 @@ body[data-state="PAMASKO"] .speech-wrap {
   border-bottom-right-radius: 3px;
 }
 
-body[data-state="PAMASKO"] .speech-bubble {
+body[data-state="PAMASKO"] .speech-bubble,
+body[data-state="RECEIPT"] .speech-bubble {
   font-size: 1rem;
   padding: 9px 16px;
   border-color: var(--gold);
@@ -321,8 +324,9 @@ body[data-state="PATAWAD"] .speech-bubble {
   transition: padding 0.3s ease;
 }
 
-/* Compact character in PAMASKO state so QR card fits cleanly above the fold */
-body[data-state="PAMASKO"] .character-stage {
+/* Compact character in PAMASKO & RECEIPT states so cards fit cleanly above the fold */
+body[data-state="PAMASKO"] .character-stage,
+body[data-state="RECEIPT"] .character-stage {
   padding: 6px 0 0;
 }
 
@@ -368,7 +372,8 @@ body[data-state="PAMASKO"] .character-stage {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), margin-bottom 0.35s ease;
 }
 
-body[data-state="PAMASKO"] .character-rig {
+body[data-state="PAMASKO"] .character-rig,
+body[data-state="RECEIPT"] .character-rig {
   transform: scale(0.72);
   margin-bottom: -66px;
 }
@@ -503,16 +508,19 @@ body[data-state="CAROLING"] .music-notes {
   100% { transform: translateY(-20px) scale(1.1); opacity: 0; }
 }
 
-/* 2. PAMASKO: Joyful jump/bounce + golden sparkles */
-body[data-state="PAMASKO"] .character-head {
+/* 2. PAMASKO & RECEIPT: Joyful jump/bounce + golden sparkles */
+body[data-state="PAMASKO"] .character-head,
+body[data-state="RECEIPT"] .character-head {
   animation: pamasko-head-jump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
 }
 
-body[data-state="PAMASKO"] .character-body-svg {
+body[data-state="PAMASKO"] .character-body-svg,
+body[data-state="RECEIPT"] .character-body-svg {
   animation: pamasko-body-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
 }
 
-body[data-state="PAMASKO"] .tansan-prop {
+body[data-state="PAMASKO"] .tansan-prop,
+body[data-state="RECEIPT"] .tansan-prop {
   animation: tansan-jingle 0.35s ease-in-out infinite;
 }
 
@@ -535,7 +543,8 @@ body[data-state="PAMASKO"] .tansan-prop {
   transition: opacity 0.25s ease;
 }
 
-body[data-state="PAMASKO"] .celebration-sparkles {
+body[data-state="PAMASKO"] .celebration-sparkles,
+body[data-state="RECEIPT"] .celebration-sparkles {
   opacity: 1;
 }
 
@@ -735,6 +744,18 @@ body[data-state="PATAWAD"] .sad-cloud {
     0 6px 14px rgba(29, 91, 63, 0.2);
 }
 
+/* Warm Gold Receipt CTA */
+.btn--gold {
+  background: #FFF6E0;
+  color: var(--espresso);
+  border-color: var(--gold);
+  box-shadow: 0 3px 10px rgba(217, 155, 38, 0.18);
+}
+
+.btn--gold:hover {
+  background: #FFECC2;
+}
+
 /* Subtle Ghost Back Button */
 .btn--ghost {
   min-height: 40px;
@@ -890,6 +911,231 @@ body[data-state="PATAWAD"] .sad-cloud {
 }
 
 /* ==========================================================================
+   RECEIPT: Official Thank-You Pamasko Receipt
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.panel-receipt {
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.receipt-name-row {
+  width: 100%;
+}
+
+.receipt-name-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(217, 155, 38, 0.45);
+  background: #FFFFFF;
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.receipt-name-input::placeholder {
+  color: #9C8578;
+}
+
+.receipt-name-input:focus {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(29, 91, 63, 0.12);
+}
+
+.receipt-paper {
+  position: relative;
+  width: 100%;
+  background: #FFFEFA;
+  border-left: 1px solid rgba(43, 29, 22, 0.1);
+  border-right: 1px solid rgba(43, 29, 22, 0.1);
+  padding: 18px 16px 16px;
+  box-shadow: 0 12px 28px rgba(43, 29, 22, 0.1);
+  font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  color: var(--espresso);
+}
+
+.receipt-top-edge,
+.receipt-bottom-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+}
+
+.receipt-top-edge {
+  top: -7px;
+  background-image: linear-gradient(135deg, transparent 50%, #FFFEFA 50%),
+                    linear-gradient(225deg, transparent 50%, #FFFEFA 50%);
+}
+
+.receipt-bottom-edge {
+  bottom: -7px;
+  background-image: linear-gradient(315deg, transparent 50%, #FFFEFA 50%),
+                    linear-gradient(45deg, transparent 50%, #FFFEFA 50%);
+}
+
+.receipt-header {
+  text-align: center;
+}
+
+.receipt-brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--crimson);
+  letter-spacing: 0.04em;
+}
+
+.receipt-sub {
+  margin: 2px 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cocoa);
+}
+
+.receipt-meta {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--cocoa);
+}
+
+.receipt-divider {
+  border: 0;
+  border-top: 1.5px dashed rgba(107, 83, 71, 0.35);
+  margin: 10px 0;
+}
+
+.receipt-rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.78rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.receipt-row dt {
+  color: var(--cocoa);
+  font-weight: 700;
+}
+
+.receipt-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  color: var(--espresso);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+}
+
+.receipt-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--pine);
+}
+
+.receipt-stamp {
+  margin: 10px auto 8px;
+  width: fit-content;
+  padding: 4px 12px;
+  border: 2px solid var(--crimson);
+  border-radius: 6px;
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
+  opacity: 0.88;
+}
+
+.receipt-footer-note {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--cocoa);
+}
+
+.receipt-barcode {
+  height: 24px;
+  width: 78%;
+  margin: 0 auto;
+  opacity: 0.65;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2B1D16 0px, #2B1D16 2px,
+    transparent 2px, transparent 4px,
+    #2B1D16 4px, #2B1D16 5px,
+    transparent 5px, transparent 8px,
+    #2B1D16 8px, #2B1D16 11px,
+    transparent 11px, transparent 13px
+  );
+}
+
+.receipt-actions {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.receipt-nav {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+.btn--nav {
+  flex: 1;
+}
+
+/* ==========================================================================
    Responsive Adjustments for Shorter In-App Browsers
    ========================================================================== */
 
@@ -906,7 +1152,8 @@ body[data-state="PATAWAD"] .sad-cloud {
     padding: 8px 0 2px;
   }
 
-  body[data-state="PAMASKO"] .character-rig {
+  body[data-state="PAMASKO"] .character-rig,
+  body[data-state="RECEIPT"] .character-rig {
     transform: scale(0.64);
     margin-bottom: -86px;
   }
