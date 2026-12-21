@@ -59,6 +59,9 @@ const CONFIG = {
     'assets/images/sav-sad.webp',
     'assets/images/sav-cry.webp',
   ],
+
+  // Live click-counter endpoint (Vercel serverless function)
+  statsEndpoint: '/api/stats',
 };
 
 /* ==========================================================================
@@ -831,18 +834,42 @@ class ConfettiBurst {
   }
 
   /* ------------------------------------------------------------------------
+     Once-Per-Session Click Counter (Pamasko vs Patawad)
+     ------------------------------------------------------------------------ */
+  function trackChoice(type) {
+    if (!CONFIG.statsEndpoint) return;
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+
+    const storageKey = `sav_caroling_counted_${type}`;
+    try {
+      if (sessionStorage.getItem(storageKey) === '1') return;
+      sessionStorage.setItem(storageKey, '1');
+    } catch (_err) {
+      // Proceed even if sessionStorage is restricted in an in-app browser
+    }
+
+    const url = `${CONFIG.statsEndpoint}?type=${encodeURIComponent(type)}`;
+    fetch(url, { method: 'POST', keepalive: true }).catch(() => {
+      // Silently ignore if offline or local static server without /api/stats
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Event Bindings (Zero inline handlers — strictly CSP-safe)
      ------------------------------------------------------------------------ */
   function bindEvents() {
     dom.btnPamasko.addEventListener('click', () => {
+      trackChoice('pamasko');
       setState(STATES.PAMASKO, { fromUserInteraction: true });
     });
 
     dom.btnPatawad.addEventListener('click', () => {
+      trackChoice('patawad');
       setState(STATES.PATAWAD, { fromUserInteraction: true });
     });
 
     dom.btnChangeMind.addEventListener('click', () => {
+      trackChoice('pamasko');
       setState(STATES.PAMASKO, { fromUserInteraction: true });
     });
 
