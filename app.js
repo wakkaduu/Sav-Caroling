@@ -13,7 +13,6 @@ const CONFIG = {
   greetings: {
     CAROLING: 'Namamasko po! 🎄✨',
     PAMASKO: 'Thank you, thank you, ang babait ninyo! 🎶💛',
-    RECEIPT: 'Maraming salamat po! Eto ang official receipt mo! 🧾💛',
     PATAWAD: 'Aww... okay lang po, Merry Christmas pa rin po! 🥺🎄',
   },
 
@@ -21,7 +20,6 @@ const CONFIG = {
   faceSwapMs: {
     CAROLING: 550, // sav-smile <-> sav-grin
     PAMASKO: 500,  // sav-grin  <-> sav-wow
-    RECEIPT: 500,  // sav-grin  <-> sav-wow
     PATAWAD: 650,  // sav-sad   <-> sav-cry
   },
 
@@ -69,7 +67,6 @@ const CONFIG = {
 const STATES = Object.freeze({
   CAROLING: 'CAROLING',
   PAMASKO: 'PAMASKO',
-  RECEIPT: 'RECEIPT',
   PATAWAD: 'PATAWAD',
 });
 
@@ -625,21 +622,12 @@ class ConfettiBurst {
     faceImages: Array.from(document.querySelectorAll('.face-img')),
     panelCaroling: document.getElementById('panel-caroling'),
     panelPamasko: document.getElementById('panel-pamasko'),
-    panelReceipt: document.getElementById('panel-receipt'),
     panelPatawad: document.getElementById('panel-patawad'),
     btnPamasko: document.getElementById('btn-pamasko'),
     btnPatawad: document.getElementById('btn-patawad'),
     btnChangeMind: document.getElementById('btn-change-mind'),
     btnBackFromPamasko: document.getElementById('btn-back-from-pamasko'),
     btnBackFromPatawad: document.getElementById('btn-back-from-patawad'),
-    btnOpenReceipt: document.getElementById('btn-open-receipt'),
-    btnSaveReceipt: document.getElementById('btn-save-receipt'),
-    btnBackToQr: document.getElementById('btn-back-to-qr'),
-    btnBackFromReceipt: document.getElementById('btn-back-from-receipt'),
-    receiptNameInput: document.getElementById('receipt-name-input'),
-    receiptOr: document.getElementById('receipt-or'),
-    receiptDate: document.getElementById('receipt-date'),
-    receiptFrom: document.getElementById('receipt-from'),
     qrImage: document.getElementById('qr-image'),
     qrFallback: document.getElementById('qr-fallback'),
     btnSaveQr: document.getElementById('btn-save-qr'),
@@ -657,196 +645,6 @@ class ConfettiBurst {
   let copyFeedbackTimerId = null;
   let qrCaptionIndex = 0;
   let firstTapArmed = false;
-  let receiptData = {
-    orNumber: '',
-    dateLabel: '',
-    senderName: 'Generous Sender',
-  };
-
-  function generateReceiptMeta() {
-    const now = new Date();
-    const rand = String(Math.floor(1000 + Math.random() * 9000));
-    const year = now.getFullYear();
-    const dateLabel = now.toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    });
-    const timeLabel = now.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-    });
-
-    receiptData.orNumber = `OR #PASKO-${year}-${rand}`;
-    receiptData.dateLabel = `${dateLabel} • ${timeLabel}`;
-
-    if (dom.receiptOr) dom.receiptOr.textContent = receiptData.orNumber;
-    if (dom.receiptDate) dom.receiptDate.textContent = receiptData.dateLabel;
-    updateReceiptSender();
-  }
-
-  function updateReceiptSender() {
-    const raw = dom.receiptNameInput ? dom.receiptNameInput.value.trim() : '';
-    receiptData.senderName = raw || 'Generous Sender';
-    if (dom.receiptFrom) {
-      dom.receiptFrom.textContent = raw ? `${raw} 💛` : 'Generous Sender 💛';
-    }
-  }
-
-  /**
-   * Renders a crisp high-DPI Official Pamasko Receipt PNG using pure Canvas API.
-   */
-  function downloadReceiptImage() {
-    const canvas = document.createElement('canvas');
-    const w = 720;
-    const h = 980;
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Warm Capiz Cream backdrop
-    ctx.fillStyle = '#FDF8EE';
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle warm radial glow
-    const glow = ctx.createRadialGradient(w / 2, 220, 40, w / 2, 340, 460);
-    glow.addColorStop(0, 'rgba(255, 228, 168, 0.55)');
-    glow.addColorStop(1, 'rgba(253, 248, 238, 0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
-    // Receipt paper body with serrated top & bottom edges
-    const px = 70;
-    const py = 64;
-    const pw = w - px * 2;
-    const ph = h - 128;
-    const toothW = 20;
-    const toothH = 12;
-
-    ctx.save();
-    ctx.shadowColor = 'rgba(43, 29, 22, 0.14)';
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 12;
-    ctx.fillStyle = '#FFFEFA';
-    ctx.beginPath();
-    ctx.moveTo(px, py + toothH);
-    for (let x = px; x < px + pw; x += toothW) {
-      ctx.lineTo(x + toothW / 2, py);
-      ctx.lineTo(x + toothW, py + toothH);
-    }
-    ctx.lineTo(px + pw, py + ph - toothH);
-    for (let x = px + pw; x > px; x -= toothW) {
-      ctx.lineTo(x - toothW / 2, py + ph);
-      ctx.lineTo(x - toothW, py + ph - toothH);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-
-    const drawDashedLine = (y) => {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(107, 83, 71, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 6]);
-      ctx.beginPath();
-      ctx.moveTo(px + 34, y);
-      ctx.lineTo(px + pw - 34, y);
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    // Header
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#B92B27';
-    ctx.font = '700 32px "Fredoka", "Segoe UI", sans-serif';
-    ctx.fillText('★ SAV CAROLING CO. ★', w / 2, py + 76);
-
-    ctx.fillStyle = '#6B5347';
-    ctx.font = '700 18px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('OFFICIAL PAMASKO RECEIPT', w / 2, py + 110);
-
-    ctx.font = '500 16px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${receiptData.orNumber}  •  ${receiptData.dateLabel}`, w / 2, py + 142);
-
-    drawDashedLine(py + 174);
-
-    // From / To rows
-    const leftX = px + 36;
-    const rightX = px + pw - 36;
-
-    const drawRow = (label, value, y, bold = false, color = '#2B1D16') => {
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#6B5347';
-      ctx.font = `${bold ? '700' : '600'} 20px ui-monospace, Menlo, Consolas, monospace`;
-      ctx.fillText(label, leftX, y);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = color;
-      ctx.font = `${bold ? '700' : '600'} 20px ui-monospace, Menlo, Consolas, monospace`;
-      ctx.fillText(value, rightX, y);
-    };
-
-    drawRow('FROM:', receiptData.senderName, py + 220, true);
-    drawRow('TO:', 'Sav (Certified Mabait)', py + 258, true);
-
-    drawDashedLine(py + 292);
-
-    // Line items
-    drawRow('1x Pamasko / Aginaldo', 'PRICELESS', py + 342, false);
-    drawRow('1x Unli Blessings & Karma', 'FREE', py + 382, false);
-
-    drawDashedLine(py + 418);
-
-    // Total / Status
-    drawRow('STATUS', '100% APPRECIATED', py + 470, true, '#1D5B3F');
-
-    // Rotated PAID stamp
-    ctx.save();
-    ctx.translate(w / 2, py + 558);
-    ctx.rotate(-0.07);
-    ctx.strokeStyle = '#B92B27';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(-145, -30, 290, 60);
-    ctx.fillStyle = '#B92B27';
-    ctx.textAlign = 'center';
-    ctx.font = '700 26px "Fredoka", "Segoe UI", sans-serif';
-    ctx.fillText('PAID • THANK YOU!', 0, 9);
-    ctx.restore();
-
-    // Footer quote
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#6B5347';
-    ctx.font = '600 19px "Plus Jakarta Sans", "Segoe UI", sans-serif';
-    ctx.fillText('"Thank you, thank you, ang babait ninyo!"', w / 2, py + 658);
-    ctx.font = '500 17px "Plus Jakarta Sans", "Segoe UI", sans-serif';
-    ctx.fillText('Valid for 1x big smile & prayers all year round.', w / 2, py + 690);
-
-    // Decorative barcode
-    const barStart = px + 100;
-    const barEnd = px + pw - 100;
-    const barY = py + 732;
-    const widths = [3, 2, 5, 2, 3, 4, 2, 6, 2, 3, 2, 5, 3, 2, 4, 2];
-    let bx = barStart;
-    let idx = 0;
-    ctx.fillStyle = 'rgba(43, 29, 22, 0.72)';
-    while (bx < barEnd) {
-      const bw = widths[idx % widths.length];
-      if (idx % 2 === 0 && bx + bw <= barEnd) {
-        ctx.fillRect(bx, barY, bw, 56);
-      }
-      bx += bw + 2;
-      idx += 1;
-    }
-
-    // Trigger PNG download
-    const link = document.createElement('a');
-    link.download = 'pamasko-receipt.png';
-    link.href = canvas.toDataURL('image/png');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
 
   /**
    * If browser autoplay policy blocks sound on initial load, let the user
@@ -926,7 +724,6 @@ class ConfettiBurst {
      State Transitions
      ------------------------------------------------------------------------ */
   async function setState(nextState, { fromUserInteraction = false } = {}) {
-    const prevState = currentState;
     currentState = nextState;
     dom.body.dataset.state = nextState;
 
@@ -936,9 +733,6 @@ class ConfettiBurst {
     // Toggle visible control panel
     dom.panelCaroling.hidden = nextState !== STATES.CAROLING;
     dom.panelPamasko.hidden = nextState !== STATES.PAMASKO;
-    if (dom.panelReceipt) {
-      dom.panelReceipt.hidden = nextState !== STATES.RECEIPT;
-    }
     dom.panelPatawad.hidden = nextState !== STATES.PATAWAD;
 
     if (fromUserInteraction) {
@@ -964,19 +758,7 @@ class ConfettiBurst {
       startFaceLoop('wow', 'grin', CONFIG.faceSwapMs.PAMASKO);
       rotateQrCaption();
       confetti.fire();
-      if (prevState !== STATES.RECEIPT) {
-        await audioManager.playPamasko();
-      }
-      return;
-    }
-
-    if (nextState === STATES.RECEIPT) {
-      startFaceLoop('wow', 'grin', CONFIG.faceSwapMs.RECEIPT);
-      generateReceiptMeta();
-      confetti.fire();
-      if (prevState !== STATES.PAMASKO) {
-        await audioManager.playPamasko();
-      }
+      await audioManager.playPamasko();
       return;
     }
 
@@ -1071,32 +853,6 @@ class ConfettiBurst {
     dom.btnBackFromPatawad.addEventListener('click', () => {
       setState(STATES.CAROLING, { fromUserInteraction: true });
     });
-
-    if (dom.btnOpenReceipt) {
-      dom.btnOpenReceipt.addEventListener('click', () => {
-        setState(STATES.RECEIPT, { fromUserInteraction: true });
-      });
-    }
-
-    if (dom.btnBackToQr) {
-      dom.btnBackToQr.addEventListener('click', () => {
-        setState(STATES.PAMASKO, { fromUserInteraction: true });
-      });
-    }
-
-    if (dom.btnBackFromReceipt) {
-      dom.btnBackFromReceipt.addEventListener('click', () => {
-        setState(STATES.CAROLING, { fromUserInteraction: true });
-      });
-    }
-
-    if (dom.receiptNameInput) {
-      dom.receiptNameInput.addEventListener('input', updateReceiptSender);
-    }
-
-    if (dom.btnSaveReceipt) {
-      dom.btnSaveReceipt.addEventListener('click', downloadReceiptImage);
-    }
 
     dom.unlockAudioBtn.addEventListener('click', async () => {
       await audioManager.unlock();
