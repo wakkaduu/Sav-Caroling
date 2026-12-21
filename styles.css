@@ -109,6 +109,98 @@ body[data-state="PATAWAD"] .patawad-vignette {
 }
 
 /* ==========================================================================
+   Quick Welcome Name Gate Overlay
+   ========================================================================== */
+
+.welcome-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(253, 248, 238, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 370px;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FDF7EA 100%);
+  border: 1.5px solid var(--border-warm);
+  border-radius: 26px;
+  padding: 24px 20px 18px;
+  box-shadow: 0 20px 48px rgba(43, 29, 22, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  animation: panel-fade-in 0.25s ease-out;
+}
+
+.welcome-avatar-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3.5px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(43, 29, 22, 0.16), 0 0 0 1.5px rgba(217, 155, 38, 0.4);
+  overflow: hidden;
+  background: #EFE4D3;
+}
+
+.welcome-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  display: block;
+}
+
+.welcome-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+.welcome-sub {
+  margin: 0 0 4px;
+  font-size: 0.88rem;
+  color: var(--cocoa);
+  line-height: 1.4;
+}
+
+.welcome-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid rgba(217, 155, 38, 0.45);
+  background: #FFFFFF;
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  margin-bottom: 4px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-input:focus {
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(29, 91, 63, 0.14);
+}
+
+.welcome-skip {
+  min-height: 36px;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
    Single-Screen Mobile-First Stage Shell & Card
    ========================================================================== */
 

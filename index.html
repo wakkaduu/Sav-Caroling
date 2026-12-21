@@ -45,6 +45,33 @@
   <!-- Lightweight confetti canvas for PAMASKO celebration -->
   <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
+  <!-- Quick Welcome Name Gate (unlocks audio immediately + personalizes greeting) -->
+  <div id="welcome-gate" class="welcome-gate" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <form id="welcome-form" class="welcome-card">
+      <div class="welcome-avatar-wrap">
+        <img src="assets/images/sav-smile.webp" alt="Sav smiling" class="welcome-avatar" width="96" height="131">
+      </div>
+      <span class="pasko-badge">★ Namamasko po! ★</span>
+      <h1 id="welcome-title" class="welcome-title">Sino po sila? 🎄</h1>
+      <p class="welcome-sub">Enter your name bago ako mag-caroling (with sound 🔊)</p>
+      <input
+        type="text"
+        id="visitor-name-input"
+        class="welcome-input"
+        maxlength="36"
+        placeholder="Your name or nickname"
+        autocomplete="name"
+        autofocus
+      >
+      <button type="submit" class="btn btn--primary">
+        Pasok sa Caroling! 🎶
+      </button>
+      <button type="button" id="btn-skip-name" class="btn btn--ghost welcome-skip">
+        Skip (Anonymous)
+      </button>
+    </form>
+  </div>
+
   <main class="viewport-shell">
     <section class="stage-card" aria-label="Namamasko po interactive Christmas card">
       <!-- Decorative corner Parol / Capiz accents -->

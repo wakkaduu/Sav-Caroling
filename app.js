@@ -638,6 +638,10 @@ class ConfettiBurst {
     qrCaption: document.getElementById('qr-caption'),
     copyFeedback: document.getElementById('copy-feedback'),
     confettiCanvas: document.getElementById('confetti-canvas'),
+    welcomeGate: document.getElementById('welcome-gate'),
+    welcomeForm: document.getElementById('welcome-form'),
+    visitorNameInput: document.getElementById('visitor-name-input'),
+    btnSkipName: document.getElementById('btn-skip-name'),
   };
 
   const audioManager = new AudioManager(CONFIG.audio);
@@ -648,6 +652,21 @@ class ConfettiBurst {
   let copyFeedbackTimerId = null;
   let qrCaptionIndex = 0;
   let firstTapArmed = false;
+  let visitorName = '';
+
+  function getGreeting(stateKey) {
+    if (!visitorName) return CONFIG.greetings[stateKey];
+    if (stateKey === STATES.CAROLING) {
+      return `Namamasko po, ${visitorName}! 🎄✨`;
+    }
+    if (stateKey === STATES.PAMASKO) {
+      return `Thank you, thank you, ang babait ninyo, ${visitorName}! 🎶💛`;
+    }
+    if (stateKey === STATES.PATAWAD) {
+      return `Aww... okay lang po, ${visitorName}, Merry Christmas pa rin po! 🥺🎄`;
+    }
+    return CONFIG.greetings[stateKey];
+  }
 
   /**
    * If browser autoplay policy blocks sound on initial load, let the user
@@ -731,7 +750,7 @@ class ConfettiBurst {
     dom.body.dataset.state = nextState;
 
     // Update speech bubble
-    dom.speechBubble.textContent = CONFIG.greetings[nextState];
+    dom.speechBubble.textContent = getGreeting(nextState);
 
     // Toggle visible control panel
     dom.panelCaroling.hidden = nextState !== STATES.CAROLING;
@@ -849,15 +868,43 @@ class ConfettiBurst {
     }
 
     const url = `${CONFIG.statsEndpoint}?type=${encodeURIComponent(type)}`;
-    fetch(url, { method: 'POST', keepalive: true }).catch(() => {
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type,
+        name: visitorName || 'Anonymous',
+      }),
+      keepalive: true,
+    }).catch(() => {
       // Silently ignore if offline or local static server without /api/stats
     });
+  }
+
+  function enterCaroling(nameValue) {
+    visitorName = (nameValue || '').trim().slice(0, 36);
+    if (dom.welcomeGate) {
+      dom.welcomeGate.hidden = true;
+    }
+    setState(STATES.CAROLING, { fromUserInteraction: true });
   }
 
   /* ------------------------------------------------------------------------
      Event Bindings (Zero inline handlers — strictly CSP-safe)
      ------------------------------------------------------------------------ */
   function bindEvents() {
+    if (dom.welcomeForm) {
+      dom.welcomeForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        enterCaroling(dom.visitorNameInput ? dom.visitorNameInput.value : '');
+      });
+    }
+
+    if (dom.btnSkipName) {
+      dom.btnSkipName.addEventListener('click', () => {
+        enterCaroling('');
+      });
+    }
     dom.btnPamasko.addEventListener('click', () => {
       trackChoice('pamasko');
       setState(STATES.PAMASKO, { fromUserInteraction: true });
@@ -912,5 +959,6 @@ class ConfettiBurst {
   preloadFaces();
   setupQrCard();
   bindEvents();
-  setState(STATES.CAROLING, { fromUserInteraction: false });
+  // Start visual face loop behind the welcome gate; audio begins cleanly on submit/skip
+  startFaceLoop('smile', 'grin', CONFIG.faceSwapMs.CAROLING);
 })();
