@@ -26,6 +26,9 @@ const CONFIG = {
   // Optional: fill in your MariBank account number to reveal "Copy Account No."
   accountNumber: '',
 
+  // GCash transfer number (copied without spaces for easy pasting into GCash)
+  gcashNumber: '09932187956',
+
   // Playful rotating captions shown under the QR card (rotates each visit or on tap)
   qrCaptions: [
     'Tumatanggap po ng MariBank, GCash, Maya, o kahit lumpia 🥟',
@@ -635,6 +638,7 @@ class ConfettiBurst {
     qrFallback: document.getElementById('qr-fallback'),
     btnSaveQr: document.getElementById('btn-save-qr'),
     btnCopyAccount: document.getElementById('btn-copy-account'),
+    btnCopyGcash: document.getElementById('btn-copy-gcash'),
     qrCaption: document.getElementById('qr-caption'),
     copyFeedback: document.getElementById('copy-feedback'),
     confettiCanvas: document.getElementById('confetti-canvas'),
@@ -809,6 +813,45 @@ class ConfettiBurst {
 
     if (dom.qrCaption) {
       dom.qrCaption.addEventListener('click', rotateQrCaption);
+    }
+
+    const gcashNo = (CONFIG.gcashNumber || '').trim();
+    if (gcashNo && dom.btnCopyGcash) {
+      dom.btnCopyGcash.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(gcashNo);
+            copied = true;
+          }
+        } catch (_err) {
+          copied = false;
+        }
+
+        if (!copied) {
+          const tempInput = document.createElement('input');
+          tempInput.value = gcashNo;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            copied = document.execCommand('copy');
+          } catch (_err) {
+            copied = false;
+          }
+          document.body.removeChild(tempInput);
+        }
+
+        if (dom.copyFeedback) {
+          dom.copyFeedback.textContent = copied
+            ? 'GCash number copied! 💛'
+            : `GCash: ${gcashNo}`;
+          dom.copyFeedback.hidden = false;
+          clearTimeout(copyFeedbackTimerId);
+          copyFeedbackTimerId = setTimeout(() => {
+            dom.copyFeedback.hidden = true;
+          }, 2600);
+        }
+      });
     }
 
     const accountNo = (CONFIG.accountNumber || '').trim();

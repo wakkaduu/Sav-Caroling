@@ -939,6 +939,73 @@ body[data-state="PATAWAD"] .sad-cloud {
   gap: 8px;
 }
 
+.gcash-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #F0F6FF;
+  border: 1.5px solid rgba(0, 125, 254, 0.28);
+}
+
+.gcash-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+
+.gcash-tag {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #007DFE;
+}
+
+.gcash-number {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--espresso);
+  letter-spacing: 0.02em;
+}
+
+.gcash-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cocoa);
+}
+
+.btn-gcash-copy {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #007DFE;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #005EC2;
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+.btn-gcash-copy:hover {
+  background: #006AD8;
+}
+
+.btn-gcash-copy:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #005EC2;
+}
+
 .qr-caption {
   margin: 0;
   font-size: 0.8rem;
