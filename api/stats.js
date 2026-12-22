@@ -11,6 +11,7 @@
 const KEYS = {
   pamasko: 'sav_caroling_pamasko',
   patawad: 'sav_caroling_patawad',
+  open: 'sav_caroling_lalamove_opens',
   log: 'sav_caroling_log',
 };
 
@@ -39,11 +40,11 @@ async function redisCommand(baseUrl, token, commandArray) {
 
 async function readStats(baseUrl, token) {
   const [countsRes, logRes] = await Promise.all([
-    redisCommand(baseUrl, token, ['MGET', KEYS.pamasko, KEYS.patawad]),
+    redisCommand(baseUrl, token, ['MGET', KEYS.pamasko, KEYS.patawad, KEYS.open]),
     redisCommand(baseUrl, token, ['LRANGE', KEYS.log, '0', '49']),
   ]);
 
-  const values = Array.isArray(countsRes.result) ? countsRes.result : [0, 0];
+  const values = Array.isArray(countsRes.result) ? countsRes.result : [0, 0, 0];
   const rawLogs = Array.isArray(logRes.result) ? logRes.result : [];
   const logs = rawLogs
     .map((entry) => {
@@ -58,6 +59,7 @@ async function readStats(baseUrl, token) {
   return {
     pamasko: Number(values[0] || 0),
     patawad: Number(values[1] || 0),
+    lalamoveOpens: Number(values[2] || 0),
     logs,
     configured: true,
   };
@@ -105,7 +107,7 @@ module.exports = async function handler(req, res) {
       const type = String(
         body.type || (req.query && req.query.type) || ''
       ).toLowerCase();
-      if (type !== 'pamasko' && type !== 'patawad') {
+      if (type !== 'pamasko' && type !== 'patawad' && type !== 'open') {
         return res.status(400).json({ error: 'Invalid counter type' });
       }
 
