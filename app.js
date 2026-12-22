@@ -11,9 +11,9 @@
 const CONFIG = {
   // Speech bubble text for each character state
   greetings: {
-    CAROLING: 'Namamasko po! 🎄✨',
-    PAMASKO: 'Thank you, thank you, ang babait ninyo! 🎶💛',
-    PATAWAD: 'Aww... okay lang po, Merry Christmas pa rin po! 🥺🎄',
+    CAROLING: 'Namamasko po!',
+    PAMASKO: 'Thank you, thank you, ang babait ninyo!',
+    PATAWAD: 'Aww... okay lang po, Merry Christmas pa rin po!',
   },
 
   // 2-frame face-swapping intervals in milliseconds
@@ -31,10 +31,10 @@ const CONFIG = {
 
   // Playful rotating captions shown under the QR card (rotates each visit or on tap)
   qrCaptions: [
-    'Tumatanggap po ng MariBank, GCash, Maya, o kahit lumpia 🥟',
-    '100% napupunta sa pang-Noche Buena 🎄',
-    'Kahit pang-kape lang po, masaya na ako ☕💛',
-    'God bless you po! Merry Christmas! ✨',
+    'Tumatanggap po ng MariBank, GCash, Maya, o kahit lumpia',
+    '100% napupunta sa pang-Noche Buena',
+    'Kahit barya lang po, masaya na ako',
+    'God bless you po! Merry Christmas!',
   ],
 
   // Drop-in MP3 paths (automatically take precedence over Web Audio synth when present)
@@ -661,13 +661,13 @@ class ConfettiBurst {
   function getGreeting(stateKey) {
     if (!visitorName) return CONFIG.greetings[stateKey];
     if (stateKey === STATES.CAROLING) {
-      return `Namamasko po, ${visitorName}! 🎄✨`;
+      return `Namamasko po, ${visitorName}!`;
     }
     if (stateKey === STATES.PAMASKO) {
-      return `Thank you, thank you, ang babait ninyo, ${visitorName}! 🎶💛`;
+      return `Thank you, thank you, ang babait ninyo, ${visitorName}!`;
     }
     if (stateKey === STATES.PATAWAD) {
-      return `Aww... okay lang po, ${visitorName}, Merry Christmas pa rin po! 🥺🎄`;
+      return `Aww... okay lang po, ${visitorName}, Merry Christmas pa rin po!`;
     }
     return CONFIG.greetings[stateKey];
   }
@@ -843,7 +843,7 @@ class ConfettiBurst {
 
         if (dom.copyFeedback) {
           dom.copyFeedback.textContent = copied
-            ? 'GCash number copied! 💛'
+            ? 'GCash number copied!'
             : `GCash: ${gcashNo}`;
           dom.copyFeedback.hidden = false;
           clearTimeout(copyFeedbackTimerId);
@@ -883,7 +883,7 @@ class ConfettiBurst {
 
         if (dom.copyFeedback) {
           dom.copyFeedback.textContent = copied
-            ? 'Account number copied! 💛'
+            ? 'Account number copied!'
             : `Account No.: ${accountNo}`;
           dom.copyFeedback.hidden = false;
           clearTimeout(copyFeedbackTimerId);
